@@ -1,0 +1,76 @@
+{
+  "clip": {
+    "frames": 868,
+    "player_boxes": 11559,
+    "referee_boxes": 278,
+    "ball_boxes_before_fill": 250,
+    "filled_frames": 618,
+    "missing_runs": 70,
+    "longest_gap_frames": 49,
+    "owner_changes_by_confirmation_frames": {
+      "1": 94,
+      "2": 47,
+      "3": 33,
+      "4": 27,
+      "5": 19
+    },
+    "fewer_changes_percent_1_vs_3": 64.9,
+    "held_owner_absent_frames_3": 94,
+    "example": {
+      "frame_index": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "one_frame": [
+        10,
+        10,
+        4,
+        9,
+        4,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "three_frames": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9,
+        9,
+        9
+      ],
+      "ball_detected": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "checkpoint": {
+    "metrics/precision(B)": 0.73868,
+    "metrics/recall(B)": 0.72564,
+    "metrics/mAP50(B)": 0.75993,
+    "metrics/mAP50-95(B)": 0.4513
+  }
+}

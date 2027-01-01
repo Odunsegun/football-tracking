@@ -35,11 +35,14 @@ class Tracker:
                         position = get_foot_position(bbox)
                     tracks[object][frame_num][track_id]['position'] = position
                     
-    def interpolate_ball_positions(self, ball_positions):
-        ball_positions = [x.get(1, {} ).get('bbox', []) for x in ball_positions]
+    @staticmethod
+    def interpolate_ball_positions(ball_positions):
+        ball_positions = [x.get(1, {}).get('bbox', [np.nan] * 4) for x in ball_positions]
         df_ball_positions = pd.DataFrame(ball_positions,columns = ['x1', 'y1', 'x2', 'y2'])
         
         #Interpolate missing values
+        if df_ball_positions.empty or df_ball_positions.isna().all().all():
+            raise ValueError("No ball detections to interpolate.")
         df_ball_positions = df_ball_positions.interpolate()
         df_ball_positions = df_ball_positions.bfill()
         
@@ -219,7 +222,7 @@ class Tracker:
 
         return frame
     
-    def draw_annotations(self, video_frames, tracks, team_ball_control):
+    def draw_annotations(self, video_frames, tracks, team_ball_control, frame_offset=0):
         output_video_frames = []
         last_ball_pos = None
         last_ball_velocity = None
@@ -284,7 +287,7 @@ class Tracker:
                 frame = self.draw_ellipse(frame, referee["bbox"], COLORS["referee"])
 
             # Draw team possession
-            frame = self.draw_team_ball_control(frame, frame_num, team_ball_control)
+            frame = self.draw_team_ball_control(frame, frame_offset + frame_num, team_ball_control)
 
             output_video_frames.append(frame)
 
